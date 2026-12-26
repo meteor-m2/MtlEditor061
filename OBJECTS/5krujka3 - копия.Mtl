@@ -1,0 +1,10 @@
+# MtlEditor v0.5  (c)2003-2026
+# File Created: AndrVasili4Volodikow_odyssey2509gmail
+
+newmtl 5krujka3.Mtl
+	Ns 12
+	Kd 1 0.501961 0.25098
+	d 1
+	Ka 0 0 0
+	Ks 0.45 0.45 0.45
+	map_Kd E:\Barra3DMM2026\2026_02_28_ALL_OK\MtlEd2_VS2005\Maps\IMG_2025_HDR.BMP

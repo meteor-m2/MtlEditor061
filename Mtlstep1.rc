@@ -1,0 +1,264 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "Mtlresource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Russian resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_RUS)
+#ifdef _WIN32
+LANGUAGE LANG_RUSSIAN, SUBLANG_DEFAULT
+#pragma code_page(1251)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "Mtlresource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_MENU MENU 
+BEGIN
+    MENUITEM "Open Material file",          ID_LOADLASTSCENE
+    POPUP "Light intensity"
+    BEGIN
+        MENUITEM "x 5",                         IDD_333x333
+        MENUITEM "x 2",                         IDD_33x33
+        MENUITEM "1 (Std.)",                    IDD_On_1std
+    END
+    POPUP "About"
+    BEGIN
+        MENUITEM "About Autor",                 IDD_DialogsCenter
+        MENUITEM "About FreeImage Library",     IDD_DialogAboutFreeImage
+    END
+END
+
+IDC_RENDER_MENU MENU 
+BEGIN
+    POPUP "Save Picture"
+    BEGIN
+        MENUITEM "Save ",                       ID_Save_As
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_HLSAMPLE_DIALOG DIALOGEX 0, 0, 230, 63
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_APPWINDOW
+FONT 10, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,183,46,32,10
+    LTEXT           "mailto:odyssey2509@gmail.com",IDC_HYPERLINK,68,41,107,10,SS_CENTERIMAGE
+    LTEXT           "https://sourceforge.net/projects/barra3dmma/",IDC_HYPERLINK2,68,27,147,10,SS_CENTERIMAGE
+    LTEXT           "MtlEditor v0.6  (C)2003-2026  by AndrewVasilich Volodikow ",IDC_STATIC,16,11,191,8
+    RTEXT           "visit on My Site",IDC_STATIC,4,28,55,8
+    CONTROL         "          mail to My",IDC_STATIC,"Static",SS_SIMPLE | WS_GROUP,14,42,49,14
+END
+
+IDD_MYPICOPEN_DIALOG2 DIALOG  0, 0, 431, 269
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "RENDER"
+MENU IDC_RENDER_MENU
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL         "",IDC_BIT,"Static",SS_BITMAP,3,7,15,13
+END
+
+IDD_Name_Material DIALOG  0, 0, 172, 76
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Name  The  Material"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,120,55,46,13
+    LTEXT           "Enter  Name  The  Material",IDC_STATIC,10,5,133,8
+    EDITTEXT        IDC_NAME_MATERIAL,10,31,151,14,ES_AUTOHSCROLL
+    LTEXT           "( Please  ONLY  English )",IDC_STATIC,20,15,96,8
+END
+
+IDD_About DIALOG  0, 0, 202, 67
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Builder3D Barracuda3D"
+FONT 15, "MS Sans Serif"
+BEGIN
+    LTEXT           "Builder3D Barracuda3D v 0.5 (beta)",IDC_STATICAbout,61,52,115,10
+END
+
+IDD_obj_NOT_FOUND DIALOG  0, 0, 554, 44
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "File Not Found !"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "Using  Default  Object or Picture",IDOK,413,23,134,14
+    PUSHBUTTON      "New  File",IDCANCEL,7,23,95,14
+    EDITTEXT        IDC_EDIT1,7,5,540,12,ES_AUTOHSCROLL
+END
+
+IDD_MODELER_Path DIALOG  0, 0, 326, 44
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Enter You Modeler Path in BARRA3D.INI"
+FONT 8, "MS Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,269,23,50,14
+    EDITTEXT        IDC_EDIT1,7,22,250,14,ES_AUTOHSCROLL
+    LTEXT           "Enter full Path for Modeler ",IDC_STATIC,43,7,84,8
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO 
+BEGIN
+    IDD_HLSAMPLE_DIALOG, DIALOG
+    BEGIN
+        RIGHTMARGIN, 215
+        BOTTOMMARGIN, 56
+    END
+
+    IDD_MYPICOPEN_DIALOG2, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 311
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 209
+    END
+
+    IDD_Name_Material, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 165
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 69
+    END
+
+    IDD_About, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 195
+        TOPMARGIN, 6
+        BOTTOMMARGIN, 60
+    END
+
+    IDD_obj_NOT_FOUND, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 547
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 37
+    END
+
+    IDD_MODELER_Path, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 319
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 37
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON1               ICON                    "BARRA.ICO"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Bitmap
+//
+
+IDR_TOOLBAR2            BITMAP                  "Mtl_toolbar2.bmp"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Toolbar
+//
+
+IDR_TOOLBAR1 TOOLBAR  33, 32
+BEGIN
+    BUTTON      ID_FILE_OPENTOOLBAR1
+    BUTTON      ID_BUTTON41081
+    BUTTON      ID_BUTTON41082
+END
+
+IDR_TOOLBAR2 TOOLBAR  32, 32
+BEGIN
+    BUTTON      ID_BUTTON41085
+    BUTTON      ID_BUTTON41086
+    BUTTON      ID_BUTTON41087
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE 
+BEGIN
+    ID_BUTTON41086          "Assign Mtl to Select Obj\nAssign Mtl to Select Obj"
+END
+
+#endif    // Russian resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

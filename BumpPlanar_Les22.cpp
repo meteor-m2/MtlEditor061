@@ -1,0 +1,727 @@
+
+/*		This Code Was Created by Jens Schneider (WizardSoft) 2000
+*		Lesson22 to the series of OpenGL tutorials by NeHe-Production
+*
+*		This Code is loosely based upon Lesson06 by Jeff Molofee.
+*
+*		contact me at: schneide@pool.informatik.rwth-aachen.de
+*
+*		Basecode Was Created By Jeff Molofee 2000
+*		If You've Found This Code Useful, Please Let Me Know.
+*		Visit My Site At nehe.gamedev.net
+*/
+
+#include "doBumpCubeGoesHere.h"
+
+#include <windows.h>												// Header File For Windows
+#include <stdio.h>													// Header File For Standard Input/Output
+#include <gl\gl.h>													// Header File For The OpenGL32 Library
+#include <gl\glu.h>													// Header File For The GLu32 Library
+#include "gl\glaux.h"												// Header File For The Glaux Library
+#include <string.h>													// Header File For The String Library
+#include <math.h>	
+
+
+ //#define MAX_EMBOSS (GLfloat)0.03f	// Maximum Emboss-Translate. Increase To Get Higher Immersion
+/// *svetloe in relief == high  //AV+
+GLfloat fMAX_EMBOSS	= 0.014f	;//-0.014f						// At A Cost Of Lower Quality (More Artifacts Will Occur!)
+///** ! cube rotate - light rotate :((  
+///  ! algoritm NOadoptation to rotate variant //AndrewVasili4
+//GLfloat LightPos[] = { 2.0f,///чот непойму как свет стоит - ГДЕ 222   AB+	
+//-2.0f,
+//-2.0f };						// Position is somewhat in front of screen
+GLfloat LightPos[] = { -2.0f,///AB+	
+2.0f, 
+2.0f};						// Position is somewhat in front of screen
+///?a kakie to STORONY GLUUUk4AT ?? ВРОДЕ...
+
+
+#pragma comment(lib, "GlAux.Lib")
+#define __ARB_ENABLE true											// Used To Disable ARB Extensions Entirely
+// Header File For The Math Library
+
+#define MAX_EXTENSION_SPACE 10240									// Characters for Extension-Strings
+#define MAX_EXTENSION_LENGTH 256									// Maximum Of Characters In One Extension-String
+bool multitextureSupported=false;									// Flag Indicating Whether Multitexturing Is Supported
+bool useMultitexture=true;											// Use It If It Is Supported?
+GLint maxTexelUnits=1;												// Number Of Texel-Pipelines. This Is At Least 1.
+//
+HDC		hDC=NULL;													// Private GDI Device Context
+HGLRC	hRC=NULL;													// Permanent Rendering Context
+HWND	hWnd=NULL;													// Holds Our Window Handle
+//bool	bLOAD_BUMPtexturs ;
+
+
+
+
+bool	keys[256];													// Array Used For The Keyboard Routine
+bool	active=true;												// Window Active Flag Set To TRUE By Default
+bool	fullscreen = FALSE;											// Fullscreen Flag Set To Fullscreen Mode By Default
+//bool	bDiffuse_on_BUMPcube = true    ;												// Emboss Only, No Basetexture?
+bool    bumps=true;													// Do Bumpmapping?
+bool   bLoadBumpTextures =0;
+GLfloat	xrot;														// X Rotation
+GLfloat	yrot;														// Y Rotation
+GLfloat xspeed = 0.4f;;;///AB+														// X Rotation Speed
+GLfloat yspeed = 1.2f;;;///AB+														// Y Rotation Speed
+GLfloat	z=-5.0f;													// Depth Into The Screen
+
+GLuint	filter=2;///1													// Which Filter To Use
+GLuint	texture[3];													// Storage For 3 Textures
+GLuint  bump[3];													// Our Bumpmappings
+GLuint  invbump[3];													// Inverted Bumpmaps
+GLuint	glLogo;														// Handle For OpenGL-Logo
+GLuint  multiLogo;													// Handle For Multitexture-Enabled-Logo
+
+GLfloat LightAmb[]	= { 0.2f, 0.2f, 0.2f};						// Ambient Light is 20% white
+GLfloat LightDif[]	= { 1.0f, 1.0f, 1.0f};						// Diffuse Light is white
+
+
+
+
+
+
+
+
+
+GLfloat Gray[]= {0.5f,0.5f,0.5f,1.0f};
+
+// Data Contains The Faces For The Cube In Format 2xTexCoord, 3xVertex;
+// Note That The Tesselation Of The Cube Is Only Absolute Minimum.
+GLfloat data[]= {
+		// FRONT FACE
+		0.0f, 0.0f,		-1.0f, -1.0f, +1.0f,
+		1.0f, 0.0f,		+1.0f, -1.0f, +1.0f,
+		1.0f, 1.0f,		+1.0f, +1.0f, +1.0f,
+		0.0f, 1.0f,		-1.0f, +1.0f, +1.0f,
+		// BACK FACE
+		1.0f, 0.0f,		-1.0f, -1.0f, -1.0f,
+		1.0f, 1.0f,		-1.0f, +1.0f, -1.0f,
+		0.0f, 1.0f,		+1.0f, +1.0f, -1.0f,
+		0.0f, 0.0f,		+1.0f, -1.0f, -1.0f,
+		// Top Face
+		0.0f, 1.0f,		-1.0f, +1.0f, -1.0f,
+		0.0f, 0.0f,		-1.0f, +1.0f, +1.0f,
+		1.0f, 0.0f,		+1.0f, +1.0f, +1.0f,
+		1.0f, 1.0f,		+1.0f, +1.0f, -1.0f,
+		// Bottom Face
+		1.0f, 1.0f,		-1.0f, -1.0f, -1.0f,
+		0.0f, 1.0f,		+1.0f, -1.0f, -1.0f,
+		0.0f, 0.0f,		+1.0f, -1.0f, +1.0f,
+		1.0f, 0.0f,		-1.0f, -1.0f, +1.0f,
+		// Right Face
+		1.0f, 0.0f,		+1.0f, -1.0f, -1.0f,
+		1.0f, 1.0f,		+1.0f, +1.0f, -1.0f,
+		0.0f, 1.0f,		+1.0f, +1.0f, +1.0f,
+		0.0f, 0.0f,		+1.0f, -1.0f, +1.0f,
+		// Left Face
+		0.0f, 0.0f,		-1.0f, -1.0f, -1.0f,
+		1.0f, 0.0f,		-1.0f, -1.0f,  1.0f,
+		1.0f, 1.0f,		-1.0f,  1.0f,  1.0f,
+		0.0f, 1.0f,		-1.0f,  1.0f, -1.0f
+};
+
+LRESULT	CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);				// Declaration For WndProc
+
+// Always Check For Extension-Availability During Run-Time!
+// Here We Go!
+void initLights(void) {
+
+	glLightfv( GL_LIGHT4, GL_AMBIENT, LightAmb);				// Load Light-Parameters Into GL_LIGHT1
+	glLightfv( GL_LIGHT4, GL_DIFFUSE, LightDif);	
+	glLightfv( GL_LIGHT4, GL_POSITION, LightPos);
+
+	glEnable(GL_LIGHT4);	
+}
+
+// Using auxDIBImageLoad's Own Error-Handler!
+int LoadGLTextures(){												// Load Bitmaps And Convert To Textures
+	bool status=true;												// Status Indicator
+	AUX_RGBImageRec *Image=NULL;									// Create Storage Space For The Texture
+	char *alpha=NULL;
+
+	 
+	if (Image = auxDIBImageLoad("Mtl_default.BMP")) {//Maps/
+	//if (Image = auxDIBImageLoad("Data/Base.bmp")) {
+			glGenTextures(3, texture);									// Create Three Textures
+
+	
+		// Create MipMapped Texture
+		glBindTexture(GL_TEXTURE_2D, texture[2]);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST);
+		gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGB8, Image->sizeX, Image->sizeY, GL_RGB, GL_UNSIGNED_BYTE, Image->data);
+	}
+	else status=false;
+	if (Image) {													// If Texture Exists
+		if (Image->data) delete Image->data;						// If Texture Image Exists
+		delete Image;
+		Image=NULL;
+	}	
+	
+	// Load The BumpmapsData/
+	if (Image=auxDIBImageLoad("Bump.bmp")) {			
+		glPixelTransferf(GL_RED_SCALE,0.5f);						// Scale RGB By 50%, So That We Have Only			
+		glPixelTransferf(GL_GREEN_SCALE,0.5f);						// Half Intenstity
+		glPixelTransferf(GL_BLUE_SCALE,0.5f);
+
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_S,GL_CLAMP);	// No Wrapping, Please!
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_WRAP_T,GL_CLAMP);
+		glTexParameterfv(GL_TEXTURE_2D,GL_TEXTURE_BORDER_COLOR,Gray);
+
+		glGenTextures(3, bump);										// Create Three Textures
+
+		// Create Nearest Filtered Texture
+		
+		// Create MipMapped Texture
+		glBindTexture(GL_TEXTURE_2D, bump[2]);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST);
+		gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGB8, Image->sizeX, Image->sizeY, GL_RGB, GL_UNSIGNED_BYTE, Image->data);
+		
+
+
+
+/// Invert The Bumpmap
+for (int i=0; i<3*Image->sizeX*Image->sizeY; i++)		
+Image->data[i]=255-Image->data[i];
+/// Invert The Bumpmap
+glGenTextures(3, invbump);							
+
+		// Create Nearest Filtered Texture	 Create Three Textures
+		
+		// Create MipMapped Texture
+		glBindTexture(GL_TEXTURE_2D, invbump[2]);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MAG_FILTER,GL_LINEAR);
+		glTexParameteri(GL_TEXTURE_2D,GL_TEXTURE_MIN_FILTER,GL_LINEAR_MIPMAP_NEAREST);
+		gluBuild2DMipmaps(GL_TEXTURE_2D, GL_RGB8, Image->sizeX, Image->sizeY, GL_RGB, GL_UNSIGNED_BYTE, Image->data);
+		
+		glPixelTransferf(GL_RED_SCALE,1.0f);				// Scale RGB Back To 100% Again		
+		glPixelTransferf(GL_GREEN_SCALE,1.0f);			
+		glPixelTransferf(GL_BLUE_SCALE,1.0f);
+	}
+	else status=false;
+	if (Image) {											// If Texture Exists
+		if (Image->data) delete Image->data;				// If Texture Image Exists
+		delete Image;
+	}
+
+	
+	return status;											// Return The Status
+}
+
+
+
+
+void doCube(void) {
+	int i;
+	glBegin(GL_QUADS);
+	// Front Face
+	glNormal3f(0.0f, 0.0f, +1.0f);
+	for (i = 0; i<4; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	// Back Face
+	glNormal3f(0.0f, 0.0f, -1.0f);
+	for (i = 4; i<8; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	// Top Face
+	glNormal3f(0.0f, 1.0f, 0.0f);
+	for (i = 8; i<12; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	// Bottom Face
+	glNormal3f(0.0f, -1.0f, 0.0f);
+	for (i = 12; i<16; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	// Right face
+	glNormal3f(1.0f, 0.0f, 0.0f);
+	for (i = 16; i<20; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	// Left Face
+	glNormal3f(-1.0f, 0.0f, 0.0f);
+	for (i = 20; i<24; i++) {
+		glTexCoord2f(data[5 * i], data[5 * i + 1]);
+		glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+	}
+	glEnd();
+}
+
+
+
+
+
+// Calculates v=vM, M Is 4x4 In Column-Major, v Is 4dim. Row (i.e. "Transposed")
+void VMatMult(GLfloat *M, GLfloat *v) {
+	GLfloat res[3];
+	res[0]=M[ 0]*v[0]+M[ 1]*v[1]+M[ 2]*v[2]+M[ 3]*v[3];
+	res[1]=M[ 4]*v[0]+M[ 5]*v[1]+M[ 6]*v[2]+M[ 7]*v[3];
+	res[2]=M[ 8]*v[0]+M[ 9]*v[1]+M[10]*v[2]+M[11]*v[3];;	
+	v[0]=res[0];
+	v[1]=res[1];
+	v[2]=res[2];
+	v[3]=M[15];											// Homogenous Coordinate
+}
+
+/*Transcription AI  */
+/* 
+Перевод ИИтупого //можно нечитать 
+АНГЛ оригинал НИЖЕ - ПОНЯТНЕЕ ПО СМЫСЛУ
+
+!!! Хорошо, А Вот И Важный Материал:
+GL_BUMP:  Diego Tartara, 1999.
+- diego_tartara@ciudad.com.ar  -
+
+Идея GL_BUMP Заключается В Том, Что Вы Вычисляете Смещение Координат Текстуры Следующим Образом:
+0) Все Координаты Либо В Объекте, Либо В Мировом Пространстве.
+1) Вычисляете Вершину v От Фактического Положения (Вершины, В Которой Вы Находитесь) До Положения Света
+2) Нормализуете v
+3) Спроецируйте Эту Букву v В Касательное Пространство.
+Касательное Пространство - Это Плоскость, "Касающаяся" Объекта В Нашем Текущем Положении На Нем.
+Обычно, Если Вы Работаете С Плоскими Поверхностями, Это Сама Поверхность.
+4) Смещение s,t-Текстурных Координат По x И y-Компонентам Проецируемого Объекта.
+
+* Это Было Бы Вызвано Один Раз Для Каждой Вершины В Нашей Геометрии, Если Бы Все Было Сделано Правильно.
+* Это Могло Бы Привести К Несогласованности В Координатах Нашей Текстуры, Но Это Нормально, Если Вы Этого Не Сделали
+* Оберните Карту Рельефа.
+
+В Принципе, Мы Делаем Это Таким Же Образом, За Некоторыми Исключениями:
+объявление 0) Мы Все Время Будем Работать В Объектном Пространстве. Преимущество Этого Заключается В Том, Что Мы Будем Использовать Только
+Приходится Преобразовывать Положение Освещения От Кадра К Кадру. Очевидно, Что Это Положение
+Должно Быть Преобразовано С Помощью Инверсии Матрицы Modelview. Однако Это
+Является Существенным Недостатком, Если Вы Не Знаете, Как Была Построена Ваша Матрица Modelview, Поскольку
+Инвертирование Матрицы Является Дорогостоящим И Сложным Процессом.
+Пункт 1) Сделайте Это Именно Так.
+пункт 2) Сделайте Это Именно Так.
+Пункт 3) Чтобы Спроецировать Световой Вектор В Касательное Пространство, Мы Будем Поддерживать Процедуру Настройки
+С Двумя Направлениями: Одно - По Возрастающей Оси Координат s-Текстуры, Другое - В
+Увеличение оси координат t-текстуры. Проекция Просто Есть (Предполагается, Что Оба
+Векторы texCoord И Световой Вектор Нормализованы) Точечный Результат Между
+Соответствующим Вектором texCoord И Вектором Lightvector.
+(пункт 4) Смещение Вычисляется Путем Умножения Результата, Полученного На Шаге 3, На Два Числа
+С Помощью MAX_EMBOSS, Константы, Которая Определяет, Какое Качество Мы Готовы
+Обменять На Более Сильные Эффекты. Просто Немного Умерьте Свои Требования К MAX_EMBOSS!
+
+ПОЧЕМУ ЭТО КРУТО:
+* Взгляните!
+* Очень Дешево В Реализации (Всего Один Квадратный Корень И Пара Мулов)!
+* Может Быть Даже Дополнительно Оптимизирован!
+* SetUpBump Не нарушает Работу glBegin()/glEnd()
+* ЭТО РАБОТАЕТ ВСЕГДА - Не Только С XY-Касательными Пробелами!!
+
+недостатки:
+* Необходимо Знать "Структуру" Матрицы Modelview Или Инвертировать Ее. Возможно Выполнить Все Это Целиком
+* В Мировом Пространстве, Но Это Требует Одного Преобразования Для Каждой Вершины!
+*/
+
+
+
+/*   ORIGINAL  */
+/*	Okay, Here Comes The Important Stuff:
+
+On http://www.nvidia.com/marketing/Developer/DevRel.nsf/TechnicalDemosFrame?OpenPage
+You Can Find A Demo Called GL_BUMP That Is A Little Bit More Complicated.
+GL_BUMP:   Copyright Diego Tartara, 1999.
+-  diego_tartara@ciudad.com.ar  -
+
+The Idea Behind GL_BUMP Is, That You Compute The Texture-Coordinate Offset As Follows:
+0) All Coordinates Either In Object Or In World Space.
+1) Calculate Vertex v From Actual Position (The Vertex You're At) To The Lightposition
+2) Normalize v
+3) Project This v Into Tangent Space.
+Tangent Space Is The Plane "Touching" The Object In Our Current Position On It.
+Typically, If You're Working With Flat Surfaces, This Is The Surface Itself.
+4) Offset s,t-Texture-Coordinates By The Projected v's x And y-Component.
+
+* This Would Be Called Once Per Vertex In Our Geometry, If Done Correctly.
+* This Might Lead To Incoherencies In Our Texture Coordinates, But Is Ok As Long As You Did Not
+* Wrap The Bumpmap.
+
+Basically, We Do It The Same Way With Some Exceptions:
+ad 0) We'll Work In Object Space All Time. This Has The Advantage That We'll Only
+Have To Transform The Lightposition From Frame To Frame. This Position Obviously
+Has To Be Transformed Using The Inversion Of The Modelview Matrix. This Is, However,
+A Considerable Drawback, If You Don't Know How Your Modelview Matrix Was Built, Since
+Inverting A Matrix Is Costly And Complicated.
+ad 1) Do It Exactly That Way.
+ad 2) Do It Exactly That Way.
+ad 3) To Project The Lightvector Into Tangent Space, We'll Support The Setup-Routine
+With Two Directions: One Of Increasing s-Texture-Coordinate Axis, The Other In
+Increasing t-Texture-Coordinate Axis. The Projection Simply Is (Assumed Both
+texCoord Vectors And The Lightvector Are Normalized) The Dotproduct Between The
+Respective texCoord Vector And The Lightvector.
+ad 4) The Offset Is Computed By Taking The Result Of Step 3 And Multiplying The Two
+Numbers With MAX_EMBOSS, A Constant That Specifies How Much Quality We're Willing To
+Trade For Stronger Bump-Effects. Just Temper A Little Bit With MAX_EMBOSS!
+
+WHY THIS IS COOL:
+* Have A Look!
+* Very Cheap To Implement (About One Squareroot And A Couple Of MULs)!
+* Can Even Be Further Optimized!
+* SetUpBump Doesn't Disturb glBegin()/glEnd()
+* THIS DOES ALWAYS WORK - Not Only With XY-Tangent Spaces!!
+
+DRAWBACKS:
+* Must Know "Structure" Of Modelview-Matrix Or Invert It. Possible To Do The Whole Thing
+* In World Space, But This Involves One Transformation For Each Vertex!
+*/
+
+
+
+
+
+
+
+void SetUpBumps(GLfloat *n, GLfloat *c, GLfloat *l, GLfloat *s, GLfloat *t) {
+	GLfloat v[3];							// Vertex From Current Position To Light	
+	GLfloat lenQ;							// Used To Normalize		
+		
+	// Calculate v From Current Vector c To Lightposition And Normalize v	
+	v[0]=l[0]-c[0];		
+	v[1]=l[1]-c[1];		
+	v[2]=l[2]-c[2];		
+	lenQ=(GLfloat) sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]);
+	v[0]/=lenQ;		v[1]/=lenQ;		v[2]/=lenQ;
+	// Project v Such That We Get Two Values Along Each Texture-Coordinat Axis.
+	c[0]=(s[0]*v[0]+s[1]*v[1]+s[2]*v[2])*fMAX_EMBOSS;///MAX_EMBOSS
+	c[1]=(t[0]*v[0]+t[1]*v[1]+t[2]*v[2])*fMAX_EMBOSS;	
+}
+
+
+
+
+
+
+
+//////////////////////////---------------------------------------
+
+
+void CBump::doBumpCubeGoesHere222(void) {///doMesh1TexelUnits  
+
+
+	if (bBUMPcube) {//               
+				
+	 fMAX_EMBOSS	= CBump_fBump_1f/66;// 
+;//////////0.014f
+	 //////////////////////////////-0.014f/// == 1
+
+
+//
+//
+//if (bDiffuse_on_BUMPcube) {//               
+//			
+//		 fMAX_EMBOSS	= -CBump_fBump_1f/66	;////  -0.014f==100	// 0.55==0.007
+////////////////////-CBump_fMAX_EMBOSS/
+//			}
+
+			}
+	else{fMAX_EMBOSS=0;}
+////////////////
+
+//else{fMAX_EMBOSS=0;}
+
+
+
+
+
+
+
+
+//
+//
+//	char PathSelObj[222];
+//	GetPrivateProfileString("MtlEditor","bDiffuse_on_BUMPcube",
+//    " on_BUMPcube ",PathSelObj,243,	
+//	"Barra3d.ini" );
+//	//MessageBox(NULL,PathSelObj,"ERROR", MB_OK | MB_ICONEXCLAMATION);
+//int num =  atoi(PathSelObj);
+//	if ( num==  1)//! 
+//		{ 
+//		
+//		 fMAX_EMBOSS	= 0.014f	;//-0.014f						// At A Cost Of Lower Quality (More Artifacts Will Occur!)
+//
+//		} // Флажок отмечен"Failed ."
+//	else{fMAX_EMBOSS=0;}
+//
+//
+//
+
+
+
+
+
+
+
+
+
+
+
+
+	glViewport(260+444,		// левOpenGL-от лева
+		166,  /// iNIZ_KRAY_OKNA-270, /// низOpenGL-от низ
+		200, // правOpenGL	-от левOpenGLа//
+		200);//  верхOpenGL-от низOpenGLа///
+	glMatrixMode(GL_PROJECTION);
+	glLoadIdentity();//
+									// Reset The Projection Matrix
+
+															// Calculate The Aspect Ratio Of The Window
+	//gluPerspective(45.0f, (GLfloat)width / (GLfloat)height, 0.1f, 100.0f);
+	gluPerspective(///--22222222222222
+		44,//градусы45
+		1.0,//приплюснутость
+		1.0,//
+		1111.0);//обрезка
+	glMatrixMode(GL_MODELVIEW);								// Select The Modelview Matrix
+	glLoadIdentity();										// Reset The Modelview Matrix
+
+
+
+
+
+
+	if (!bLOAD_BUMPtexturs) {
+	LoadGLTextures();///111				// Jump To Texture Loading Routine
+	}
+
+	bLOAD_BUMPtexturs = 1;
+
+
+
+
+	glEnable(GL_TEXTURE_2D);							// Enable Texture Mapping
+	glShadeModel(GL_SMOOTH);							// Enable Smooth Shading
+	glClearColor(0.2f, 0.2f, 0.2f, 0.5f);				// Black Background
+	glClearDepth(1.0f);									// Depth Buffer Setup
+	glEnable(GL_DEPTH_TEST);							// Enables Depth Testing
+	glDepthFunc(GL_LEQUAL);								// The Type Of Depth Testing To Do
+	glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);	// Really Nice Perspective Calculations
+
+
+
+	initLights();										// Initialize OpenGL Light	
+
+
+
+	GLfloat c[4] = { 0.0f,0.0f,0.0f,1.0f };					// Holds Current Vertex
+	GLfloat n[4] = { 0.0f,0.0f,0.0f,1.0f };					// Normalized Normal Of Current Surface		
+	GLfloat s[4] = { 0.0f,0.0f,0.0f,1.0f };					// s-Texture Coordinate Direction, Normalized
+	GLfloat t[4] = { 0.0f,0.0f,0.0f,1.0f };					// t-Texture Coordinate Direction, Normalized
+	GLfloat l[4];										// Holds Our Lightposition To Be Transformed Into Object Space
+	GLfloat Minv[16];									// Holds The Inverted Modelview Matrix To Do So.
+	int i;
+
+
+	////////////////////////////////////////////////////////////////
+	// цвет фона окна			   	  
+
+	glEnable(GL_DEPTH_TEST);
+	//glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );///| GL_STENCIL_BUFFER_BIT
+
+
+
+
+
+
+	glRotatef(-yrot, 0.0f, 1.0f, 0.0f);
+	glRotatef(-xrot, 1.0f, 0.0f, 0.0f);
+	glTranslatef(0.0f, 0.0f, -z);
+///The params parameter returns 16 values: the modelview matrix on the
+///top of the modelview matrix stack. See glPushMatrix.
+///glGetFloatv	--+ Minv);
+	glGetFloatv(GL_MODELVIEW_MATRIX, Minv);
+	glLoadIdentity();
+
+
+	glTranslatef(0.0f, 0.0f, z);
+	glRotatef(xrot, 1.0f, 0.0f, 0.0f);
+	glRotatef(yrot, 0.0f, 1.0f, 0.0f);
+
+
+
+
+
+
+
+
+
+
+	glEnable(GL_COLOR_MATERIAL);										// Enable Color Material (Allows Us To Tint Textures)
+	glDepthFunc(GL_LEQUAL);											// The Type Of Depth Testing
+	glEnable(GL_DEPTH_TEST);											// Enable Depth Testing
+
+	glEnable(GL_TEXTURE_2D);
+
+			glEnable(GL_LIGHT4);
+
+			glEnable(GL_LIGHTING);										// Enable Lighting
+			//gluSphere(quadric, 1.0f, 32, 32);								// Draw A Sphere
+	
+			// Transform The Lightposition Into Object Coordinates:
+		l[0] = LightPos[0];
+		l[1] = LightPos[1];
+		l[2] = LightPos[2];
+		l[3] = 1.0f;											// Homogenous Coordinate
+		VMatMult(Minv, l);
+
+
+
+
+
+			//PASS#1: Use Texture "Bump"
+			//		No Blend
+			//		No Lighting
+			//		No Offset Texture-Coordinates 
+		glBindTexture(GL_TEXTURE_2D, bump[filter]);
+		glDisable(GL_BLEND);
+		glDisable(GL_LIGHTING);
+	doCube();
+
+
+	///Invbump
+			//PASS#2:	Use Texture "Invbump"
+			//		Blend GL_ONE To GL_ONE
+			//		No Lighting
+			//		Offset Texture Coordinates 
+		glBindTexture(GL_TEXTURE_2D, invbump[filter]);
+		glBlendFunc(GL_ONE, GL_ONE);
+		glDepthFunc(GL_LEQUAL);
+		glEnable(GL_BLEND);
+
+
+
+
+		glBegin(GL_QUADS);
+		// Front Face	
+		n[0] = 0.0f;		n[1] = 0.0f;		n[2] = 1.0f;
+		s[0] = 1.0f;		s[1] = 0.0f;		s[2] = 0.0f;
+		t[0] = 0.0f;		t[1] = 1.0f;		t[2] = 0.0f;
+		for (i = 0; i<4; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		// Back Face	
+		n[0] = 0.0f;		n[1] = 0.0f;		n[2] = -1.0f;
+		s[0] = -1.0f;		s[1] = 0.0f;		s[2] = 0.0f;
+		t[0] = 0.0f;		t[1] = 1.0f;		t[2] = 0.0f;
+		for (i = 4; i<8; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		// Top Face	
+		n[0] = 0.0f;		n[1] = 1.0f;		n[2] = 0.0f;
+		s[0] = 1.0f;		s[1] = 0.0f;		s[2] = 0.0f;
+		t[0] = 0.0f;		t[1] = 0.0f;		t[2] = -1.0f;
+		for (i = 8; i<12; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		// Bottom Face
+		n[0] = 0.0f;		n[1] = -1.0f;		n[2] = 0.0f;
+		s[0] = -1.0f;		s[1] = 0.0f;		s[2] = 0.0f;
+		t[0] = 0.0f;		t[1] = 0.0f;		t[2] = -1.0f;
+		for (i = 12; i<16; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		// Right Face	
+		n[0] = 1.0f;		n[1] = 0.0f;		n[2] = 0.0f;
+		s[0] = 0.0f;		s[1] = 0.0f;		s[2] = -1.0f;
+		t[0] = 0.0f;		t[1] = 1.0f;		t[2] = 0.0f;
+		for (i = 16; i<20; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		// Left Face
+		n[0] = -1.0f;		n[1] = 0.0f;		n[2] = 0.0f;
+		s[0] = 0.0f;		s[1] = 0.0f;		s[2] = 1.0f;
+		t[0] = 0.0f;		t[1] = 1.0f;		t[2] = 0.0f;
+		for (i = 20; i<24; i++) {
+			c[0] = data[5 * i + 2];
+			c[1] = data[5 * i + 3];
+			c[2] = data[5 * i + 4];
+			SetUpBumps(n, c, l, s, t);
+			glTexCoord2f(data[5 * i] + c[0], data[5 * i + 1] + c[1]);
+			glVertex3f(data[5 * i + 2], data[5 * i + 3], data[5 * i + 4]);
+		}
+		glEnd();
+
+
+
+
+	// PASS#3:	Use Texture "Base"
+	//			Blend GL_DST_COLOR To GL_SRC_COLOR (Multiplies By 2)
+	//			Lighting Enabled
+	//cBump.cBump.			No Offset Texture-Coordinates
+//	   	CString	 sObj_file,	sTEMP,
+//
+//	char PathSelObj[222];
+//	GetPrivateProfileString("MtlEditor","bDiffuse_on_BUMPcube",
+//    " on_BUMPcube ",PathSelObj,243,	
+//	"Barra3d.ini" );
+//	//MessageBox(NULL,PathSelObj,"ERROR", MB_OK | MB_ICONEXCLAMATION);
+//int num =  atoi(PathSelObj);
+//	if ( num==  1)//! 
+//		{ 
+//		glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+//				glBindTexture(GL_TEXTURE_2D, texture[filter]);
+//				glBlendFunc(GL_DST_COLOR, GL_SRC_COLOR);	//+COLOR
+//				glEnable(GL_LIGHTING);
+//			doCube();
+//	
+//		
+//		} // Флажок отмечен"Failed ."
+
+	//pCBump->bDiffuse_on_BUMPcube =  &bTempCMainWin   ;
+	//этыж не переменная а указатель-индекс111
+	//cBump.cBump.MessageBox(NULL,PathSelObj ,"ERROR", MB_OK | MB_ICONEXCLAMATION);
+
+
+//bDiffuse_on_BUMPcube = true  ;// 0 //
+			//if (bDiffuse_on_BUMPcube) {//               
+			//	glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
+			//	glBindTexture(GL_TEXTURE_2D, texture[filter]);
+			//	glBlendFunc(GL_DST_COLOR, GL_SRC_COLOR);	//+COLOR
+			//	glEnable(GL_LIGHTING);
+			//doCube();
+	
+			//}
+
+		xrot += xspeed;
+		yrot += yspeed;
+		if (xrot>360.0f) xrot -= 360.0f;
+		if (xrot<0.0f) xrot += 360.0f;
+		if (yrot>360.0f) yrot -= 360.0f;
+		if (yrot<0.0f) yrot += 360.0f;
+
+}
+
+//////////////////////////////////////////////////////

@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="98InitMFCWin_ok.cpp">
+      <Filter>Source Files\AKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="HyperLink.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Load_All_format_ImageS_andBind.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="MtlVIEWColor.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="BumpPlanar_Les22.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="96Delaem_srazu_BUMP_OpenCV.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="97ClickBUTTONs.cpp">
+      <Filter>Source Files\AKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="HLSampleDlg.cpp">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Mtl96TeapotsOpenGL.cpp">
+      <Filter>Source Files\AKTUALcpp</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="0CMtl_Win.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Load_All_format_ImageS_andBind.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MtlCMyButtons.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Mtlresource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MtlVIEWColor.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="MtlStdAfx.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="History.txt.h" />
+    <ClInclude Include="HLSampleDlg.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="HyperLink.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="doBumpCubeGoesHere.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Mtl_toolbar2.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="Barra.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{0f01cf95-6a60-46e6-86bc-c21e0630d880}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{3cec6459-39d5-4b6a-b3b4-07712baca77c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{d729976c-8c40-44b9-82a6-f83d2f17b97f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\AKTUALcpp">
+      <UniqueIdentifier>{8abc455a-40be-4261-984a-2a073e8f666f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\noAKTUALcpp">
+      <UniqueIdentifier>{1cf77230-4a69-403e-a2c6-72cc591f8fe1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="Mtlstep1.rc">
+      <Filter>Resource Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <MASM Include="MyCppAsm.asm">
+      <Filter>Source Files\noAKTUALcpp</Filter>
+    </MASM>
+  </ItemGroup>
+</Project>

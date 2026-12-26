@@ -1,0 +1,104 @@
+Microsoft (R) Macro Assembler Version 12.00.40629.0	    12/26/26 13:45:42
+MyCppAsm.asm						     Page 1 - 1
+
+
+				.686
+				.MODEL FLAT, C
+				.STACK
+ 00000000			.DATA
+ 00000000 54 68 65 20 70	msgCaption  DB "The programm use FreeImage.Library - FreeImage.sourceforge.net",0
+	   72 6F 67 72 61
+	   6D 6D 20 75 73
+	   65 20 46 72 65
+	   65 49 6D 61 67
+	   65 2E 4C 69 62
+	   72 61 72 79 20
+	   2D 20 46 72 65
+	   65 49 6D 61 67
+	   65 2E 73 6F 75
+	   72 63 65 66 6F
+	   72 67 65 2E 6E
+	   65 74 00
+
+				;-----------Local data------------------------------
+ 0000003F 48 65 6C 6C 6F	helloFormat BYTE "Hello, %s!", 10, 13, 0
+	   2C 20 25 73 21
+	   0A 0D 00
+ 00000000			.CODE
+				;-----------External usage--------------------------
+				EXTRN  printf : proc;// we'll use printf
+				;-----------Function definitions--------------------
+
+				EXTERN _imp__MessageBoxA@16 : dword
+				EXTERN GetMsgBoxType : PROC
+
+
+
+
+ 00000000			sayHello PROC
+				; ECX = address for the string for the message box
+ 00000000  51				push	ecx
+ 00000001  E8 00000000 E		call	GetMsgBoxType
+ 00000006  59				pop		ecx
+ 00000007  5A				pop		edx						; return address
+ 00000008  50				push	eax						; uType
+ 00000009  8D 05 00000000 R		lea		eax, [msgCaption]
+ 0000000F  50				push	eax						; lpCaption
+ 00000010  51				push	ecx						; lpText
+ 00000011  6A 00			push	0						; hWnd
+ 00000013  52				push	edx						; return address
+ 00000014  FF 25 00000000 E		jmp		[_imp__MessageBoxA@16]
+
+
+
+
+
+
+
+ 0000001A			sayHello ENDP
+
+				END
+Microsoft (R) Macro Assembler Version 12.00.40629.0	    12/26/26 13:45:42
+MyCppAsm.asm						     Symbols 2 - 1
+
+
+
+
+Segments and Groups:
+
+                N a m e                 Size     Length   Align   Combine Class
+
+FLAT . . . . . . . . . . . . . .	GROUP
+STACK  . . . . . . . . . . . . .	32 Bit	 00000400 Para	  Stack	  'STACK'	 
+_DATA  . . . . . . . . . . . . .	32 Bit	 0000004C Para	  Public  'DATA'	
+_TEXT  . . . . . . . . . . . . .	32 Bit	 0000001A Para	  Public  'CODE'	
+
+
+Procedures, parameters, and locals:
+
+                N a m e                 Type     Value    Attr
+
+sayHello . . . . . . . . . . . .	P Near	 00000000 _TEXT	Length= 0000001A Public C
+
+
+Symbols:
+
+                N a m e                 Type     Value    Attr
+
+@CodeSize  . . . . . . . . . . .	Number	 00000000h   
+@DataSize  . . . . . . . . . . .	Number	 00000000h   
+@Interface . . . . . . . . . . .	Number	 00000001h   
+@Model . . . . . . . . . . . . .	Number	 00000007h   
+@code  . . . . . . . . . . . . .	Text   	 _TEXT
+@data  . . . . . . . . . . . . .	Text   	 FLAT
+@fardata?  . . . . . . . . . . .	Text   	 FLAT
+@fardata . . . . . . . . . . . .	Text   	 FLAT
+@stack . . . . . . . . . . . . .	Text   	 FLAT
+GetMsgBoxType  . . . . . . . . .	L Near	 00000000 FLAT	External C
+_imp__MessageBoxA@16 . . . . . .	DWord	 00000000 FLAT	External C
+helloFormat  . . . . . . . . . .	Byte	 0000003F _DATA	
+msgCaption . . . . . . . . . . .	Byte	 00000000 _DATA	
+printf . . . . . . . . . . . . .	L Near	 00000000 FLAT	External C
+
+	   0 Warnings
+	   0 Errors

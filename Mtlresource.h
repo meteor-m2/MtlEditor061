@@ -1,0 +1,277 @@
+//{{NO_DEPENDENCIES}}
+// Microsoft Visual C++ generated include file.
+// Used by Mtlstep1.rc
+//
+#define IDM_ABOUTBOX                    0x0010
+#define IDC_MYBUTTON                    100
+#define IDD_ABOUTBOX                    100
+#define IDC_SLIDER                      101
+#define IDC_COMBOpreset                 101
+#define IDS_ABOUTBOX                    101
+#define IDC_MENU                        55101
+#define ID_Save_As                      101
+#define IDC_MYEDIT                      102
+#define IDD_TMP6_DIALOG                 102
+#define IDD_DIALOG1                     102
+#define IDC_MATERIAL_BUTTON             103
+#define IDD_DIALOG_SCALE                103
+#define IDI_ICON1                       104
+#define IDC_Effect_BUTTON               105
+#define IDD_PREFERENCE                  107
+#define IDD_EFFECT                      108
+#define IDC_BIT                         109
+#define IDD_MYPICOPEN_DIALOG2           109
+#define IDD_DIALOG2                     110
+#define IDD_DIALOG_FILE_LISTS           110
+#define IDC_RENDER_MENU                 112
+#define IDD_EDIT_SCENE                  115
+#define IDD_NAME_OBJ                    116
+#define IDD_DIALOG31111111              119
+#define IDD_Name_Material               120
+#define IDB_BITMAP1                     121
+#define IDC_RENDER_BUTTON               123
+#define IDC_ROTATE_VIEW_BUTTON          124
+#define IDD_About                       125
+#define IDB_BMAPCENTER                  126
+#define IDR_MAINFRAME                   128
+#define IDD_DIALOG_File_Not_Found       129
+#define IDC_FILE_LISTS_BUTTON           135
+#define IDD_GET_SIZE_DISPLAY            135
+#define IDD_obj_NOT_FOUND               137
+#define IDD_MATERIALS2                  141
+#define IDD_ANI                         147
+#define IDD_MODELER_Path                155
+#define IDB_BITMAP2                     156
+#define IDR_TOOLBAR1                    157
+#define IDD_DIALOG3Convert              160
+#define IDR_TOOLBAR2                    162
+#define IDC_GOLUBOY_BUTTON              223
+#define IDC_Primitives_BUTTON           224
+#define IDC_STATIC1                     1000
+#define IDC_BUTTON4                     1003
+#define IDC_BUTTON_Ani_Emission         1003
+#define IDC_EDIT1                       1006
+#define IDC_EDIT_ANGLE                  1006
+#define IDC_SPIN7                       1006
+#define IDC_SPIN12                      1007
+#define IDC_SPIN13                      1008
+#define IDC_COMBOParent                 1010
+#define IDC_COMBODiffuse                1010
+#define IDC_EDIT11                      1010
+#define IDC_COMBO_MappingDiffuse2       1011
+#define IDC_SelectCOMBO                 1012
+#define IDC_EDIT3                       1012
+#define IDC_EDIT4                       1013
+#define IDC_EDIT5                       1014
+#define IDC_SPIN14                      1014
+#define IDC_EDITslices2                 1014
+#define IDC_EDIT6                       1015
+#define IDC_EDIT_STAR_ROTATION          1015
+#define IDC_EDITslices3                 1015
+#define IDC_EDIT_PrimDlgPlane_LengthZ2  1015
+#define IDC_EDIT7                       1016
+#define IDC_EDIT_m_Light_color3D_B      1016
+#define IDC_EDITDiffuse2                1016
+#define IDC_SPIN15                      1016
+#define IDC_EDIT8                       1017
+#define IDC_EDIT_Intensity              1017
+#define IDC_COMBO_MappingDiffuse3       1017
+#define IDC_EDIT_m_Light_color3D_B2     1018
+#define IDC_EDITDiffuse3                1018
+#define IDC_SPIN16                      1018
+#define IDC_RADIO1                      1019
+#define IDC_EDITDiffuse4                1020
+#define IDC_EDITDiffuse42               1020
+#define IDC_CHECK4                      1020
+#define IDC_EDIT_light_position_Z       1021
+#define IDC_EDIT_light_position_Y       1022
+#define IDC_EDIT_Light_Intensity3       1022
+#define IDC_EDIT_light_position_X       1023
+#define IDC_EDIT_m_Light_color3D_R      1024
+#define IDC_EDIT_m_Light_color3D_G      1025
+#define IDC_EDIT_m_ambient_light        1026
+#define IDC_EDIT_m_Light_color3D_R2     1027
+#define IDC_m_diffuse_b                 1028
+#define IDC_EDIT_m_Light_color3D_G2     1028
+#define IDC_m_diffuse_g                 1029
+#define IDC_m_diffuse_r                 1030
+#define IDC_LOAD_DIF_IMG2               1033
+#define IDC_LIST1                       1034
+#define IDC_LOAD_DIF_IMG3               1034
+#define IDC_LOAD_DIF_IMG4               1035
+#define IDC_COMBO3                      1036
+#define IDC_COMBO_MATERIALS_PANEL_SEL_OBJ 1037
+#define IDC_COMBO_MATERIALS_PANEL_MAPING 1038
+#define IDC_NAME_MATERIAL               1040
+#define IDC_DIFFUSE_IMG                 1041
+#define IDC_SPIN3                       1044
+#define IDC_SPIN4                       1045
+#define IDC_SPIN6                       1047
+#define IDC_SPIN8                       1048
+#define IDC_SPIN10_STAR_ROTATION        1050
+#define IDC_SPIN11                      1051
+#define C00Static                       1056
+#define IDC_BUTTON6                     1061
+#define IDC_COMB321321                  1064
+#define IDC_CHECK                       1067
+#define IDLoadObject                    1068
+#define IDC_BUTTONLensFlare             1082
+#define IDC_COMBO2_STAR_Point           1091
+#define IDC_CLEARBTN                    1094
+#define IDC_CHECK_DEPTH_BUFFER          1098
+#define IDC_STATICAbout                 1099
+#define IDC_EDIT9                       1100
+#define IDC_EDIT10                      1101
+#define IDC_LensFlare                   1104
+#define IDC_COMBO_NAME_PARTICLES        1108
+#define IDC_COMBO_NAME_PARTICLES2       1109
+#define IDC_EDITGlowDiffuse42           1133
+#define IDC_EDITRingDiffuse43           1135
+#define IDC_EDIT_StretchY               1136
+#define IDC_SPIN_StretchY               1137
+#define IDC_CHECKSpotlightFog           1139
+#define IDC_CHECKGlow                   1144
+#define IDC_STATICgluCylinder           1161
+#define IDC_STATICGL_LINE               1163
+#define IDC_STATICGL_POINT              1164
+#define IDC_SPINPrimDlg_radius2         1169
+#define IDC_SPINslices2                 1172
+#define IDC_EDIT_PrimDlg_radius2        1173
+#define IDC_SPINslices3                 1174
+#define IDC_SPINPrimDlgPlane_LengthZ2   1175
+#define IDC_PLAY_BUTTON                 1231
+#define IDC_PAUSE_BUTTON                1232
+#define IDC_MINUS_1_BUTTON              1233
+#define IDC_TO_0_BUTTON                 1234
+#define IDC_TO_LEFT_KEY_BUTTON          1235
+#define IDC_BACK_PLAY_BUTTON            1236
+#define IDC_PLUS_1_BUTTON               1237
+#define IDC_TO_125_BUTTON               1238
+#define IDC_Load_Diffuse_BUTTON         1239
+#define IDC_MOVE_VIEW_BUTTON            1242
+#define IDC_Zoom_VIEW_BUTTON            2231
+#define ID_FILE_MERGESCENE              2232
+#define IDC_EDIT_SCENE_BUTTON           22321
+#define ID_FILE_LOAD                    30001
+#define ID_OPEN                         30002
+#define ID_FILE_LOADIMAGEBMPORTGA       30003
+#define ID_FILE_LOADSCENE               30004
+#define ID_OPENImage                    30005
+#define IDD_LOADSCENE                   30006
+#define ID_FILE_SAVESCENEAS             30007
+#define IDD_SAVESCENEAS                 30008
+#define IDD_OPEN_Lessons                30009
+#define IDD_CLEAR_SCENE                 40007
+#define IDD_DialogsCenter               40008
+#define IDC_Objects_BUTTON              40009
+#define IDC_ReactionMoveBUTTON          40010
+#define IDC_ReactionRotateBUTTON        40011
+#define IDC_ReactionScaleBUTTON         40012
+#define ID_OPEN_OBJ                     40013
+#define IDC_Look_VIEW_BUTTON            40014
+#define IDC_Camera_VIEW_BUTTON          40015
+#define IDC_DELETE_BUTTON               40016
+#define IDC_Target_VIEW_BUTTON          40017
+#define IDC_MappingBUTTON               40018
+#define IDC_LIST111                     40019
+#define IDC_Lights_BUTTON               40020
+#define IDC_LightPANEL_BUTTON           40021
+#define IDC_TEST_BUTTON                 40022
+#define ID_FILE_CLEARSCENE              40026
+#define IDC_COMBO_MATERIALS_PANEL_SEL_MATERIAL 40027
+#define IDC_CenterBUTTON                41023
+#define IDC_ParentBUTTON                41024
+#define IDC_COMBO_TYPE_LIGHT            41025
+#define ID_REGISTER                     41026
+#define IDC_COMBO_DlgParent             41027
+#define IDC_DELETE_KEY_BUTTON           41028
+#define IDC_RENDER_Op                   41029
+#define IDC_StretchBUTTON               41030
+#define IDC_X_BUTTON                    41031
+#define IDC_Y_BUTTON                    41032
+#define IDC_Z_BUTTON                    41033
+#define IDC_CAMERAS_BUTTON              41034
+#define ID_TIMER_2                      41035
+#define IDC_AddBUTTON                   41036
+#define IDC_FRONT                       41037
+#define IDC_Scene_BUTTON                41038
+#define IDC_Bottom                      41039
+#define IDC_Right                       41040
+#define IDC_Back                        41041
+#define IDC_Left                        41042
+#define IDC_Top                         41043
+#define IDC_Center                      41044
+#define IDC_OPTION_kadr_BUTTON          41045
+#define ID_SaveScene_as                 41046
+#define IDC_COMBO_MappingDiffuse4       41047
+#define MY_BTN7                         41051
+#define MY_BTN8                         41052
+#define MY_BTN_StarIntensityFlareDlg    41053
+#define MYBTN_StarSizeFlareDlg          41054
+#define MYBTN_GlowIntensityFlareDlg     41055
+#define MYBTN_GlowSizeFlareDlg          41056
+#define MYBTN_RingIntensityFlareDlg     41057
+#define IDC_TESTCombo                   41066
+#define IDC_ModelerBUTTON               41067
+#define MYBTN_RngSizFlareDlg            41070
+#define IDC_m_CheckBox_BUTTON           41072
+#define IDC_m_CheckAutoselect_BUTTON    41073
+#define ID_LOADLASTSCENE                41074
+#define IDC_SPIN9                       41076
+#define IDC_SPIN10                      41078
+#define ID_BUTTON41080                  41080
+#define ID_BUTTON41081                  41081
+#define ID_BUTTON41082                  41082
+#define ID_CONVERT                      41083
+#define ID_EXPORT                       41084
+#define ID_BUTTON41085                  41085
+#define ID_BUTTON41086                  41086
+#define ID_BUTTON41087                  41087
+#define ID_FILE_OPENTOOLBAR1            41088
+#define IDC_MYEDITLoad_Diffuse_map      41089
+#define IDC_MYEDITOpasity               41090
+#define IDC_SPINOpasity_level           41091
+#define IDC_PENCOLOR2                   41092
+#define IDD_333x333                     41093
+#define IDD_33x33                       41094
+#define IDC_SPINIllumination_level      41095
+#define IDC_MYEDITIllumination          41096
+#define IDD_On_1std                     41097
+#define IDC_MYEDITSpecularRegion        41098
+#define IDC_SPINSpecularRegion          41099
+#define IDC_SPIN_SpecularColor          41100
+#define IDC_MYEDITSpecularColor         41101
+#define IDC_SPINdiffus_level            41102
+#define IDC_MYEDITDiffuse               41103
+#define FltBmpID                        41104
+#define IDC_MYEDITLoad_Mtl_file         41107
+
+
+	#define     IDC_SPINdiffuse_level     41108
+	#define      IDC_cCKBOXButton    41109
+	#define      IDC_cCKBOXButtonDiffuse    41110
+	#define      IDC_MYEDIT_Bump   41111 
+	#define     IDC_SPIN_Bump     41112
+	#define       IDD_DialogAboutFreeImage   41114
+
+	#define     IDC_HYPERLINK     41115
+	#define       IDC_HYPERLINK2   41116
+	#define     IDD_HLSAMPLE_DIALOG     41117
+
+
+
+
+
+
+
+
+// Next default values for new objects
+// 
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        164
+#define _APS_NEXT_COMMAND_VALUE         41288
+#define _APS_NEXT_CONTROL_VALUE         1177
+#define _APS_NEXT_SYMED_VALUE           101
+#endif
+#endif
